@@ -40,3 +40,19 @@ dist-ssr
 
 # Scratch text extracted from the CV (not used by the site)
 resume_extracted.txt
+
+# Design-review scratch (screenshots, mocks, references, scripts)
+work/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/ref/
+.impeccable/questions/
+.impeccable/build/
+.impeccable/decision-*.json
+.impeccable/brief-body.md
+
+# Local design notes and image provenance, not part of the site
+PRODUCT.md
+DESIGN.md
+.impeccable/
+public/**/*.webp.json

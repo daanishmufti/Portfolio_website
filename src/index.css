@@ -1,17 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
-
 :root {
-  --bg-main: #030a06;
-  --bg-deep: #07130c;
-  --bg-elev: #0a1f12;
-  --text-main: #ecfff3;
-  --text-soft: #b8e8c8;
-  --text-faint: #78b791;
-  --display: 'Sora', 'Avenir Next', 'Trebuchet MS', sans-serif;
-  --body: 'Manrope', 'Segoe UI', sans-serif;
-  --pointer-x: 50%;
-  --pointer-y: 50%;
-  --nav-offset: 112px;
+  --font: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif;
+  --wrap: 1080px;
+  --label-col: 240px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --header-h: 60px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* dark (default) */
+  --bg: #0c111d;
+  --surface: #121a2b;
+  --sunk: #0f1626;
+  --ink: #e9edf5;
+  --ink-2: #c4cbd8;
+  --muted: #8d97aa;
+  --faint: #677186;
+  --rule: #1f2940;
+  --rule-2: #2c3854;
+  --accent: #6d93ff;
+  --accent-ink: #9db6ff;
+  --accent-wash: rgba(109, 147, 255, 0.16);
+  --on-ink: #0c111d;
+  --shadow: 0 0 0;
+  --selection: rgba(109, 147, 255, 0.3);
+  --glow: rgba(109, 147, 255, 0.14);
+  --header-bg: rgba(12, 17, 29, 0.78);
+  --sheet-head: rgba(18, 26, 43, 0.95);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --sunk: #f1f1ed;
+  --ink: #16181d;
+  --ink-2: #34373e;
+  --muted: #61656e;
+  --faint: #8a8d95;
+  --rule: #e4e4e0;
+  --rule-2: #d2d2cd;
+  --accent: #2545c4;
+  --accent-ink: #1c369d;
+  --accent-wash: #edf0fb;
+  --on-ink: #ffffff;
+  --shadow: 22 24 29;
+  --selection: rgba(37, 69, 196, 0.16);
+  --glow: rgba(37, 69, 196, 0.06);
+  --header-bg: rgba(250, 250, 248, 0.8);
+  --sheet-head: rgba(255, 255, 255, 0.95);
+  color-scheme: light;
 }
 
 *,
@@ -22,26 +59,111 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-offset);
+  scroll-padding-top: calc(var(--header-h) + 8px);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   overflow-x: clip;
-  color: var(--text-main);
-  font-family: var(--body);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.55;
-  background:
-    radial-gradient(circle at 50% 14%, rgba(86, 255, 160, 0.11), transparent 34%),
-    radial-gradient(circle at 12% -10%, rgba(35, 220, 123, 0.32), transparent 32%),
-    radial-gradient(circle at 88% 110%, rgba(152, 255, 186, 0.2), transparent 35%),
-    linear-gradient(rgba(96, 255, 159, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(96, 255, 159, 0.035) 1px, transparent 1px),
-    linear-gradient(180deg, var(--bg-main), var(--bg-elev) 40%, var(--bg-deep));
-  background-size: auto, auto, auto, 56px 56px, 56px 56px, auto;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 a {
   color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+input,
+textarea {
+  caret-color: var(--accent);
+}
+
+html {
+  scrollbar-color: var(--rule-2) var(--bg);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rule-2);
+  border: 3px solid var(--bg);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition:
+    background-color 0.45s var(--ease-ui),
+    color 0.45s var(--ease-ui),
+    border-color 0.45s var(--ease-ui),
+    fill 0.45s var(--ease-ui) !important;
 }
