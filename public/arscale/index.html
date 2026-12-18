@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARScale: AR Tape Measure &amp; Ruler App for Android</title>
+<meta name="description" content="ARScale turns your Android phone's camera into a tape measure. Measure length, height, area, volume and angles in augmented reality. Free on Google Play, and measuring works offline.">
+<link rel="canonical" href="https://www.daanishmufti.site/arscale/">
+<meta name="theme-color" content="#0e0e0c">
+<link rel="icon" type="image/webp" href="/media/apps/arscale/icon.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.daanishmufti.site/arscale/">
+<meta property="og:title" content="ARScale: AR Tape Measure & Ruler for Android">
+<meta property="og:description" content="Point your camera, tap, and measure length, height, area and volume in augmented reality. Free on Google Play.">
+<meta property="og:image" content="https://www.daanishmufti.site/media/apps/arscale/feature.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ARScale: Tape Measure & Ruler",
+  "alternateName": "ARScale",
+  "description": "An augmented-reality tape measure for Android. Measure length, distance, height, area, volume and angles with your phone's camera, auto-size objects with Object mode, and scan surfaces in 3D. Processing happens on the phone.",
+  "operatingSystem": "Android",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://www.daanishmufti.site/arscale/",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.arscale.app",
+  "image": "https://www.daanishmufti.site/media/apps/arscale/icon.webp",
+  "screenshot": [
+    "https://www.daanishmufti.site/media/apps/arscale/gallery-1.webp",
+    "https://www.daanishmufti.site/media/apps/arscale/gallery-2.webp",
+    "https://www.daanishmufti.site/media/apps/arscale/gallery-3.webp",
+    "https://www.daanishmufti.site/media/apps/arscale/gallery-4.webp"
+  ],
+  "inLanguage": ["en", "es", "zh", "hi", "ar", "fr", "pt"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Daanish Mufti", "url": "https://www.daanishmufti.site/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is ARScale free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. ARScale is free to download on Google Play and is supported by ads. Every measuring tool is included; there is no paid tier." } },
+    { "@type": "Question", "name": "Does ARScale need an internet connection?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Measuring, Object mode and the 3D scan all run on your phone and work offline. The internet is only used to load ads." } },
+    { "@type": "Question", "name": "How accurate is ARScale?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In good conditions measurements are typically accurate to about a centimetre. Accuracy depends on lighting, surface texture and how steadily you move the phone. For critical or safety-related measurements, confirm with a physical tape measure." } },
+    { "@type": "Question", "name": "Which phones does ARScale work on?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Android phones that support Google Play Services for AR (ARCore), which covers most mid-range and flagship Android phones. If your phone is not supported, ARScale tells you when it opens." } },
+    { "@type": "Question", "name": "Can ARScale measure height?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose the Height tool, place a base point on the floor, then aim at the top and place it. ARScale measures straight up, so you can measure walls, furniture, doors or a person." } },
+    { "@type": "Question", "name": "Can ARScale measure area and volume?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Square tool outlines a surface such as a wall, floor or table and shows its area. The Cuboid tool captures a box or space and shows its volume." } },
+    { "@type": "Question", "name": "Does ARScale upload my camera feed?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Camera frames are processed on your phone and never leave it, and there is no account or sign-in." } },
+    { "@type": "Question", "name": "Is there an iPhone version?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. ARScale is available for Android only." } }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #0e0e0c; --panel: #171714; --line: #2a2a25; --ink: #f4f2ea; --soft: #b5b1a4;
+    --lime: #dcff3b; --lime-ink: #151509; --radius: 14px;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); }
+  a { color: var(--lime); }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: .04em; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  .top-link { color: var(--soft); font-size: 15px; text-decoration: none; }
+  .top-link:hover { color: var(--ink); }
+  .hero { padding: 56px 0 36px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  .kicker { color: var(--lime); font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; }
+  h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.04; margin: 0 0 18px; font-weight: 900; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--lime); }
+  .lead { font-size: 19px; color: var(--soft); margin: 0 0 26px; max-width: 34em; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--lime); color: var(--lime-ink); font-weight: 800; text-decoration: none; padding: 14px 22px; border-radius: 999px; }
+  .cta:hover { filter: brightness(1.06); }
+  .cta svg { width: 20px; height: 20px; }
+  .facts { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .facts li { border: 1px solid var(--line); color: var(--soft); border-radius: 999px; padding: 5px 12px; font-size: 14px; }
+  .hero-shot { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); max-width: 340px; justify-self: center; }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; margin: 0 0 8px; font-weight: 850; }
+  .sub { color: var(--soft); margin: 0 0 26px; max-width: 40em; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .shots figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .shots figcaption { padding: 10px 14px 14px; font-size: 15px; color: var(--soft); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--soft); font-size: 15.5px; }
+  .tool { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); margin-bottom: 6px; }
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; max-width: 44em; }
+  ol.steps li { counter-increment: s; position: relative; padding: 2px 0 2px 48px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); font-weight: 900; display: grid; place-items: center; font-size: 15px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  ul.ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  ul.ticks li { padding-left: 26px; position: relative; color: var(--soft); }
+  ul.ticks li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 9px; height: 9px; border-radius: 2px; background: var(--lime); }
+  ul.ticks strong { color: var(--ink); }
+  .note { color: var(--soft); font-size: 15px; border-left: 3px solid var(--lime); padding: 2px 0 2px 14px; margin: 22px 0 0; max-width: 44em; }
+  details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin: 0 0 10px; }
+  summary { cursor: pointer; padding: 16px 18px; font-weight: 700; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--lime); font-weight: 900; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0; padding: 0 18px 16px; color: var(--soft); }
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; max-width: 760px; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .end { text-align: center; padding: 56px 0; }
+  .end h2 { margin-bottom: 18px; }
+  footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; padding: 22px 0 40px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: var(--soft); }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding-top: 36px; }
+    .hero-shot { max-width: 300px; }
+    .shots { grid-template-columns: 1fr 1fr; }
+    .two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) { .shots { grid-template-columns: 1fr; } body { font-size: 16px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/arscale/"><img src="/media/apps/arscale/icon.webp" alt="" width="34" height="34">ARSCALE</a>
+    <a class="top-link" href="/">By Daanish Mufti</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">AR tape measure for Android</p>
+        <h1>Measure anything with your phone's <em>camera</em></h1>
+        <p class="lead">ARScale turns your Android phone into a tape measure and ruler. Point the camera at almost anything, tap, and read real-world length, height, area and volume in augmented reality. You don't need a physical ruler or a reference object.</p>
+        <a class="cta" href="https://play.google.com/store/apps/details?id=com.arscale.app&amp;utm_source=daanishmufti.site&amp;utm_medium=website">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.2-9.4c.4-.2.4-.8 0-1L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>
+          Get it free on Google Play
+        </a>
+        <ul class="facts">
+          <li>Free</li><li>Measuring works offline</li><li>Camera stays on your phone</li><li>cm, mm, m and inches</li><li>7 languages</li>
+        </ul>
+      </div>
+      <div class="hero-shot">
+        <img src="/media/apps/arscale/gallery-1.webp" width="787" height="1400" alt="ARScale measuring a wooden bedside cabinet in augmented reality: the width, depth and height of every edge are labelled in centimetres on the live camera view.">
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>What you can measure</h2>
+      <p class="sub">Each tool is one swipe away at the bottom of the camera screen, and every measurement updates live as you move.</p>
+      <div class="grid">
+        <div class="card"><span class="tool">Line</span><h3>Length &amp; distance</h3><p>Straight lines, edges and multi-point paths, with ruler ticks drawn along every line.</p></div>
+        <div class="card"><span class="tool">Height</span><h3>Height</h3><p>How tall something is, measured straight up from the floor: walls, doors, furniture or a person.</p></div>
+        <div class="card"><span class="tool">Square</span><h3>Area</h3><p>Outline a wall, floor, door or tabletop and read its area.</p></div>
+        <div class="card"><span class="tool">Cuboid</span><h3>Volume</h3><p>Capture a box, cupboard or space and read its volume.</p></div>
+        <div class="card"><span class="tool">Object</span><h3>Auto-size an object</h3><p>Tap an object. On-device AI outlines it and gives its width and length.</p></div>
+        <div class="card"><span class="tool">Point</span><h3>Distance &amp; angles</h3><p>Drop a point anywhere in 3D and see how far away it is. Turn on angle labels to read the angle at each corner of a shape.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>See it in action</h2>
+      <p class="sub">Real screens from the app, measuring things around the house.</p>
+      <ul class="shots">
+        <li><figure><img src="/media/apps/arscale/gallery-2.webp" width="787" height="1400" loading="lazy" alt="Line mode measuring the height of a door at 210.0 cm, with centimetre ticks along the edge."><figcaption>Line mode: every edge gets a ruler.</figcaption></figure></li>
+        <li><figure><img src="/media/apps/arscale/gallery-3.webp" width="787" height="1400" loading="lazy" alt="Area mode outlining a door and showing an area of 2.29 square metres."><figcaption>Area: trace a surface and read m² instantly.</figcaption></figure></li>
+        <li><figure><img src="/media/apps/arscale/gallery-4.webp" width="787" height="1400" loading="lazy" alt="Object mode outlining a small box on a table and sizing it at 16.2 by 10.1 cm."><figcaption>Object mode: tap it, get its size.</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How to measure with your phone</h2>
+      <p class="sub">A short built-in tutorial walks you through it the first time, and you can replay it from Settings.</p>
+      <ol class="steps">
+        <li>Install ARScale from Google Play and allow camera access.</li>
+        <li>Move your phone slowly from side to side so it can find the floor, table or wall.</li>
+        <li>Pick a tool at the bottom: Line, Height, Point, Square, Cuboid or Object.</li>
+        <li>Aim the centre marker at the first spot and tap the <strong>+</strong> button to place a point, then aim at the next spot. The distance updates live.</li>
+        <li>Afterwards, use <strong>Select</strong> to drag corners, move a shape, or group and delete measurements.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <h2>3D surface scan</h2>
+        <p class="sub">Tap <strong>START SCAN</strong> and slowly sweep your phone across a surface. ARScale builds a 3D copy of it, and your measurements snap to the real shape for cleaner, steadier results.</p>
+        <h2>Accuracy</h2>
+        <p class="sub">In good conditions, measurements are typically accurate to about a centimetre. For the best results:</p>
+        <ul class="ticks">
+          <li><strong>Good light:</strong> dim rooms make tracking less stable.</li>
+          <li><strong>Textured surfaces:</strong> plain white walls and shiny surfaces are harder to track.</li>
+          <li><strong>Move slowly</strong> and keep the target on screen.</li>
+        </ul>
+        <p class="note">AR measurements are estimates. For critical or safety-related work, confirm with a physical tape measure.</p>
+      </div>
+      <div>
+        <h2>Requirements</h2>
+        <ul class="ticks">
+          <li><strong>Android only.</strong> Your phone must support Google Play Services for AR (ARCore), as most mid-range and flagship phones do. <a href="https://developers.google.com/ar/devices">Check Google's list</a>.</li>
+          <li><strong>If your phone isn't supported,</strong> ARScale tells you as soon as it opens.</li>
+          <li><strong>Units:</strong> centimetres, millimetres, metres or inches, plus an optional on-screen ruler.</li>
+          <li><strong>Languages:</strong> English, Spanish, Chinese, Hindi, Arabic, French and Portuguese.</li>
+        </ul>
+        <h2 style="margin-top:28px">Privacy</h2>
+        <ul class="ticks">
+          <li><strong>On-device:</strong> camera frames are processed on your phone and never uploaded.</li>
+          <li><strong>No account</strong> or sign-in.</li>
+          <li><strong>Ads:</strong> ARScale is free and shows ads from Google AdMob, which uses device information such as the advertising ID. See the <a href="https://daanishmufti.github.io/arscale-privacy/">privacy policy</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Watch the demo</h2>
+      <p class="sub">A short walkthrough of the main tools.</p>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/a7EZdX-g2xE" title="ARScale demo video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 style="margin-bottom:20px">Frequently asked questions</h2>
+      <details><summary>Is ARScale free?</summary><p>Yes. ARScale is free to download on Google Play and is supported by ads. Every measuring tool is included; there is no paid tier.</p></details>
+      <details><summary>Does ARScale need an internet connection?</summary><p>No. Measuring, Object mode and the 3D scan all run on your phone and work offline. The internet is only used to load ads.</p></details>
+      <details><summary>How accurate is ARScale?</summary><p>In good conditions measurements are typically accurate to about a centimetre. Accuracy depends on lighting, surface texture and how steadily you move the phone. For critical or safety-related measurements, confirm with a physical tape measure.</p></details>
+      <details><summary>Which phones does ARScale work on?</summary><p>Android phones that support Google Play Services for AR (ARCore), which covers most mid-range and flagship Android phones. If your phone is not supported, ARScale tells you when it opens.</p></details>
+      <details><summary>Can ARScale measure height?</summary><p>Yes. Choose the Height tool, place a base point on the floor, then aim at the top and place it. ARScale measures straight up, so you can measure walls, furniture, doors or a person.</p></details>
+      <details><summary>Can ARScale measure area and volume?</summary><p>Yes. The Square tool outlines a surface such as a wall, floor or table and shows its area. The Cuboid tool captures a box or space and shows its volume.</p></details>
+      <details><summary>Does ARScale upload my camera feed?</summary><p>No. Camera frames are processed on your phone and never leave it, and there is no account or sign-in.</p></details>
+      <details><summary>Is there an iPhone version?</summary><p>No. ARScale is available for Android only.</p></details>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2>Leave the tape measure in the drawer</h2>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.arscale.app&amp;utm_source=daanishmufti.site&amp;utm_medium=website">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.2-9.4c.4-.2.4-.8 0-1L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>
+        Get ARScale on Google Play
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ARScale is made by <a href="/">Daanish Mufti</a>. Updated December 2026.</span>
+    <span><a href="https://daanishmufti.github.io/arscale-privacy/">Privacy policy</a> · <a href="https://play.google.com/store/apps/details?id=com.arscale.app&amp;utm_source=daanishmufti.site&amp;utm_medium=website">Google Play</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -159,6 +159,7 @@ export const featuredProjects = [
         href: 'https://play.google.com/store/apps/details?id=com.arscale.app',
         kind: 'store',
       },
+      { label: 'App website', href: '/arscale/', kind: 'site' },
       { label: 'Privacy policy', href: 'https://daanishmufti.github.io/arscale-privacy/', kind: 'doc' },
     ],
   },
