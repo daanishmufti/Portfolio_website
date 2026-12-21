@@ -1,0 +1,32 @@
+# Daanish Mufti
+
+> Personal site of Daanish Mufti, a software engineer. It hosts ARScale, a free Android augmented-reality tape measure, and guides on measuring things with a phone camera.
+
+## ARScale (Android app)
+
+ARScale is a free AR tape measure and ruler for Android phones that support Google Play Services for AR (ARCore). Google Play: https://play.google.com/store/apps/details?id=com.arscale.app
+
+- Tools: Line (length and multi-point paths, can close into a loop for perimeter and area), Height (floor to top), Point (labels each point with its distance from the phone), Square (rectangle width, length and area), Cuboid (box width, length, height and volume), Object (tap an item and on-device AI outlines it and gives its width and length).
+- Units: cm, mm, m and inches (no feet). Areas in cm², m², mm², in². Volumes in cm³, m³, mm³, in³.
+- A 3D surface scan lets points snap to uneven shapes.
+- Works offline, needs no account and no subscription; camera frames stay on the phone. The app shows ads.
+- Accuracy is that of a phone AR measure: good for estimates, recheck exact cuts with a tape.
+- Languages on Google Play include English, Spanish, Portuguese, French, Hindi, Arabic and Chinese.
+
+## Guides
+
+- [ARScale overview](https://www.daanishmufti.site/arscale/): what the app does, FAQ, privacy policy link
+- [Samsung Quick Measure alternative](https://www.daanishmufti.site/arscale/quick-measure-alternative/): Samsung retires Quick Measure on 31 Dec 2026; how to measure on any ARCore Android phone instead
+- [Free AR ruler apps for Android compared](https://www.daanishmufti.site/arscale/free-ar-ruler-apps-android/)
+- [Measure a room with your phone](https://www.daanishmufti.site/arscale/measure-room-with-phone/)
+- [Measure height with your phone](https://www.daanishmufti.site/arscale/measure-height-with-phone/)
+- [Measure ceiling height with your phone](https://www.daanishmufti.site/arscale/measure-ceiling-height-with-phone/)
+- [Measure distance with your phone camera](https://www.daanishmufti.site/arscale/measure-distance-with-phone/)
+- [Measure furniture before buying](https://www.daanishmufti.site/arscale/measure-furniture-before-buying/)
+- [Measure a box for shipping (volumetric weight)](https://www.daanishmufti.site/arscale/measure-box-for-shipping/)
+- [Measure a wall for paint](https://www.daanishmufti.site/arscale/measure-wall-for-paint/)
+- [What size TV fits my wall](https://www.daanishmufti.site/arscale/measure-wall-for-tv/)
+- [How many floor tiles do I need](https://www.daanishmufti.site/arscale/measure-floor-for-tiles/)
+- Spanish: [medir una habitación](https://www.daanishmufti.site/arscale/es/medir-una-habitacion-con-el-celular/), [medir la altura](https://www.daanishmufti.site/arscale/es/medir-la-altura-con-el-celular/)
+- Portuguese: [medir um cômodo](https://www.daanishmufti.site/arscale/pt/medir-um-comodo-com-o-celular/), [medir altura](https://www.daanishmufti.site/arscale/pt/medir-altura-com-o-celular/)
+- Hindi: [कमरा नापें](https://www.daanishmufti.site/arscale/hi/phone-se-kamra-kaise-naapen/), [ऊँचाई नापें](https://www.daanishmufti.site/arscale/hi/phone-se-unchai-kaise-naapen/)
