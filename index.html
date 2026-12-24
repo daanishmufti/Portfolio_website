@@ -21,6 +21,22 @@
     />
     <meta property="og:image" content="https://www.daanishmufti.site/media/profile.jpg" />
     <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Daanish Mufti",
+        "url": "https://www.daanishmufti.site/",
+        "author": {
+          "@type": "Person",
+          "name": "Daanish Ahmad Mufti",
+          "alternateName": "Daanish Mufti",
+          "jobTitle": "Software engineer",
+          "url": "https://www.daanishmufti.site/",
+          "sameAs": ["https://www.linkedin.com/in/daanish-mufti-1451a0290/", "https://github.com/daanishmufti"]
+        }
+      }
+    </script>
     <script>
       document.documentElement.classList.add('js')
       try {
@@ -32,7 +48,21 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Plain HTML copy of the page for crawlers and for visitors without JavaScript.
+           React clears this and draws the full page on its first render (createRoot().render()). -->
+      <main class="wrap" style="padding-block: 72px; max-width: 44em; display: grid; gap: 12px">
+        <h1>Daanish Ahmad Mufti</h1>
+        <p>Software engineer and developer, building web platforms, desktop software, Android apps and computer-vision tools. Computer Science at GIKI, 2023 – 2027. Internships at 99 Technologies and Synergy-IT Pakistan, and two apps live on Google Play.</p>
+        <h2>Projects</h2>
+        <h3><a href="/arscale/">ARScale</a></h3>
+        <p>A free AR tape measure app for Android. Aim the phone's camera, tap to place points, and read the length, height, area or volume. <a href="/arscale/">App website and measuring guides</a> · <a href="https://play.google.com/store/apps/details?id=com.arscale.app">ARScale on Google Play</a></p>
+        <h3>ScanHisaab</h3>
+        <p>On-device receipt scanner and budget tracker for Android. <a href="https://play.google.com/store/apps/details?id=com.daanishmufti.receiptiq">ScanHisaab on Google Play</a> · <a href="https://github.com/daanishmufti/ScanHisaab">GitHub</a></p>
+        <h2>Contact</h2>
+        <p><a href="https://www.linkedin.com/in/daanish-mufti-1451a0290/">LinkedIn</a> · <a href="https://github.com/daanishmufti">GitHub</a> · <a href="/media/daanish-resume.pdf">Resume (PDF)</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

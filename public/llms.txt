@@ -6,7 +6,7 @@
 
 ARScale is a free AR tape measure and ruler for Android phones that support Google Play Services for AR (ARCore). Google Play: https://play.google.com/store/apps/details?id=com.arscale.app
 
-- Tools: Line (length and multi-point paths, can close into a loop to get the enclosed area), Height (floor to top), Point (labels each point with its distance from the phone), Square (rectangle width, length and area), Cuboid (box width, length, height and volume), Object (tap an item and on-device AI outlines it and gives its width and length).
+- Tools: Line (length and multi-point paths, can close into a loop to get the enclosed area), Height (floor to top), Point (with the Distance label on, shows how far each point is from the phone), Square (rectangle width, length and area), Cuboid (box width, length, height and volume), Object (tap an item and on-device AI outlines it on screen; use Line or Cuboid for its size).
 - Units: cm, mm, m and inches (no feet). Areas in cm², m², mm², in². Volumes in cm³, m³, mm³, in³.
 - A 3D surface scan lets points snap to uneven shapes.
 - Works offline, needs no account and no subscription; camera frames stay on the phone. The app shows ads.
@@ -16,7 +16,7 @@ ARScale is a free AR tape measure and ruler for Android phones that support Goog
 ## Guides
 
 - [ARScale overview](https://www.daanishmufti.site/arscale/): what the app does, FAQ, privacy policy link
-- [Samsung Quick Measure alternative](https://www.daanishmufti.site/arscale/quick-measure-alternative/): Samsung retires Quick Measure on 31 Dec 2026; how to measure on any ARCore Android phone instead
+- [Samsung Quick Measure alternative](https://www.daanishmufti.site/arscale/quick-measure-alternative/): Samsung's end date for Quick Measure is 31 Dec 2026; how to measure on any ARCore Android phone instead
 - [Free AR ruler apps for Android compared](https://www.daanishmufti.site/arscale/free-ar-ruler-apps-android/)
 - [Measure a room with your phone](https://www.daanishmufti.site/arscale/measure-room-with-phone/)
 - [Measure height with your phone](https://www.daanishmufti.site/arscale/measure-height-with-phone/)

@@ -139,7 +139,7 @@ export const featuredProjects = [
     title: 'ARScale',
     tagline: 'Measure anything with your camera, live in 3D.',
     description:
-      'An AR tape measure. Place points to measure length, height, area and volume; tap an object and an on-device MobileSAM model segments it and reports its real size; or build a live 3D surface of the room from ARCore depth.',
+      'An AR tape measure. Place points to measure length, height, area and volume; tap an object and an on-device MobileSAM model outlines it; or build a live 3D surface of the room from ARCore depth.',
     category: 'Android app',
     stack: ['React Native', 'Kotlin', 'ARCore Raw Depth', 'MobileSAM (ONNX)', 'TSDF reconstruction'],
     status: { label: 'On Google Play', tone: 'live' },
@@ -150,7 +150,6 @@ export const featuredProjects = [
       '/media/apps/arscale/gallery-1.webp',
       '/media/apps/arscale/gallery-2.webp',
       '/media/apps/arscale/gallery-3.webp',
-      '/media/apps/arscale/gallery-4.webp',
     ],
     screens: ['/media/apps/arscale/screen-1.webp'],
     links: [
