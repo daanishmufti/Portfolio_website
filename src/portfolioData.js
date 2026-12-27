@@ -12,7 +12,7 @@ export const profile = {
   shortName: 'Daanish Mufti',
   headline: ['Software engineer', 'and developer.'],
   deck:
-    'I build web platforms, desktop software, Android apps and computer-vision tools, from React and Node back ends to AI that runs on the phone. Computer Science at GIKI, internships at 99 Technologies and Synergy-IT, two apps on Google Play.',
+    'I build web platforms, desktop software, Android apps and computer-vision tools, from React and Node back ends to AI that runs on the phone. Computer Science at GIKI, internships at 99 Technologies and Synergy-IT, three apps on Google Play.',
   about:
     'I like taking an idea all the way to something people can install. At Synergy-IT I moved between React, Node, Python and .NET in six weeks. At 99 Technologies I built a real-time screen detection and OCR system, then worked full time on Clear, the company’s disk-wiping software. In my own time I ship Android apps that run their AI on the device, so nothing leaves the phone.',
   photo: '/media/profile.jpg',
@@ -117,7 +117,7 @@ export const featuredProjects = [
       'Walk slowly through each room and Room Scan tracks where you are, shows what you have already covered and photographs the rooms as you go. When you finish, the phone turns those photos into a textured 3D model you can view as a dollhouse, a floor plan or a first-person walk-through. No cloud, no uploads, no LiDAR.',
     category: 'Android app',
     stack: ['Kotlin', 'Jetpack Compose', 'ARCore', 'On-device 3D reconstruction'],
-    status: { label: 'Private build', tone: 'private' },
+    status: { label: 'On Google Play', tone: 'live' },
     icon: '/media/apps/roomscan/icon.webp',
     feature: '/media/apps/roomscan/feature.webp',
     accent: '#14b8a6',
@@ -131,7 +131,13 @@ export const featuredProjects = [
       '/media/apps/roomscan/screen-3.webp',
       '/media/apps/roomscan/screen-4.webp',
     ],
-    links: [],
+    links: [
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.roomscan.app',
+        kind: 'store',
+      },
+    ],
   },
   {
     id: 'arscale',
