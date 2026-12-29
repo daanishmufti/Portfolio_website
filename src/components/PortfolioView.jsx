@@ -119,7 +119,7 @@ function Intro() {
           </p>
           <p className="intro-text">
             From React and Node back ends to AI that runs on the phone. Computer Science at GIKI, internships at 99
-            Technologies and Synergy-IT, and <mark>three apps live on Google Play</mark>.
+            Technologies and Synergy-IT, and <mark>four apps live on Google Play</mark>.
           </p>
           <ul className="intro-facts">
             <li>Computer Science, GIKI, 2023 – 2027</li>

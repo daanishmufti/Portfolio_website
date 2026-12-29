@@ -12,7 +12,7 @@ export const profile = {
   shortName: 'Daanish Mufti',
   headline: ['Software engineer', 'and developer.'],
   deck:
-    'I build web platforms, desktop software, Android apps and computer-vision tools, from React and Node back ends to AI that runs on the phone. Computer Science at GIKI, internships at 99 Technologies and Synergy-IT, three apps on Google Play.',
+    'I build web platforms, desktop software, Android apps and computer-vision tools, from React and Node back ends to AI that runs on the phone. Computer Science at GIKI, internships at 99 Technologies and Synergy-IT, four apps on Google Play.',
   about:
     'I like taking an idea all the way to something people can install. At Synergy-IT I moved between React, Node, Python and .NET in six weeks. At 99 Technologies I built a real-time screen detection and OCR system, then worked full time on Clear, the company’s disk-wiping software. In my own time I ship Android apps that run their AI on the device, so nothing leaves the phone.',
   photo: '/media/profile.jpg',
@@ -206,7 +206,7 @@ export const featuredProjects = [
       'Take a selfie and try beard styles, hair colours and haircuts copied from a reference photo. A quantised HairFastGAN runs on a mid-range Android phone in about 34 seconds per cut, so photos never leave the device: no account, no subscription.',
     category: 'Android app',
     stack: ['Kotlin', 'Jetpack Compose', 'MediaPipe', 'ONNX Runtime', 'HairFastGAN'],
-    status: { label: 'In development', tone: 'dev' },
+    status: { label: 'On Google Play', tone: 'live' },
     icon: '/media/apps/mirrorcut/icon.webp',
     feature: '/media/apps/mirrorcut/feature.webp',
     accent: '#e11d48',
@@ -219,6 +219,11 @@ export const featuredProjects = [
     ],
     screens: [],
     links: [
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.mirrorcut.app',
+        kind: 'store',
+      },
       { label: 'Privacy policy', href: 'https://daanishmufti.github.io/mirrorcut-privacy/', kind: 'doc' },
     ],
   },
