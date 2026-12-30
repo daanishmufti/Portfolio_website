@@ -6,7 +6,11 @@
 <title>Room Scan: free 3D room scanner and floor plan app for Android</title>
 <meta name="description" content="Walk through your home once with an Android phone and get a floor plan and a 3D model of the whole home, made on your phone. No LiDAR, no account.">
 <link rel="canonical" href="https://www.daanishmufti.site/roomscan/">
-<meta name="theme-color" content="#10324F">
+<meta name="theme-color" content="#09233D">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/webp" href="icon.webp">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.daanishmufti.site/roomscan/">
@@ -33,131 +37,194 @@
 <style>
   @font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
   :root {
-    --ground: #10324f; --top: #09233d; --sheet: #143b5d; --ink: #eef4f8; --soft: #b9cfe0; --rule: #37597a; --accent: #9ccbe6;
-    --paper: #eff6fc; --line: #123a5e; --line-soft: #35556f; --paper-rule: #bfd4e6;
+    --deep: #09233d; --ground: #10324f; --chip: #0e2e4b; --ink: #eef4f8; --soft: #bdd3e4; --accent: #9ccbe6;
+    --paper: #eff6fc; --sheet: #fff; --line: #123a5e; --line-soft: #35556f; --rule: #c6d9ea;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 Inter, "Segoe UI", Roboto, sans-serif; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--line); font: 400 17px/1.6 Inter, "Segoe UI", Roboto, sans-serif; }
   ::selection { background: #f2785c; color: #0c2a44; }
   a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .paper :focus-visible { outline-color: #17609c; }
-  img, svg { display: block; max-width: 100%; height: auto; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; line-height: 1.12; margin: 0; }
-  h1 { font-size: clamp(38px, 6vw, 64px); font-weight: 700; }
-  h2 { font-size: clamp(27px, 3.6vw, 38px); font-weight: 650; }
-  h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
-  p { margin: 0; max-width: 66ch; text-wrap: pretty; }
+  :focus-visible { outline: 3px solid #17609c; outline-offset: 3px; border-radius: 6px; }
+  .night :focus-visible { outline-color: var(--accent); }
+  img, svg { display: block; width: 100%; height: auto; }
+  .wrap { max-width: 1160px; margin-left: auto; margin-right: auto; padding-left: 32px; padding-right: 32px; }
+  h1, h2, h3, p, figure, dl, dt, dd, ol { margin: 0; padding: 0; }
+  h1, h2 { text-wrap: balance; }
+  h1 { font-size: clamp(36px, 4.7vw, 60px); font-weight: 720; letter-spacing: -.032em; line-height: 1.06; }
+  h2 { font-size: clamp(27px, 3vw, 38px); font-weight: 680; letter-spacing: -.024em; line-height: 1.15; }
+  h3 { font-size: 19px; font-weight: 660; letter-spacing: -.01em; line-height: 1.3; }
+  p, dd { text-wrap: pretty; }
+  .lead { font-size: 19px; line-height: 1.55; color: var(--line-soft); margin-top: 16px; max-width: 34em; }
 
-  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
-  .name { display: flex; align-items: center; gap: 12px; font-weight: 650; text-decoration: none; white-space: nowrap; }
-  .name img { width: 38px; height: 38px; border-radius: 9px; }
-  header a:last-child { color: var(--soft); font-size: 15px; }
+  .night { background: var(--ground); color: var(--ink); }
+  .hero { background: radial-gradient(70% 90% at 74% 46%, #1b507c 0, rgba(27, 80, 124, 0) 70%), linear-gradient(180deg, var(--deep), var(--ground)); overflow: clip; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; font-size: 16px; }
+  .name { display: flex; align-items: center; gap: 12px; font-weight: 660; font-size: 18px; text-decoration: none; white-space: nowrap; }
+  .name img { width: 40px; height: 40px; border-radius: 10px; }
+  .by { color: var(--soft); font-size: 15px; white-space: nowrap; }
 
-  .open { background: linear-gradient(180deg, var(--top), var(--ground)); overflow: hidden; }
-  .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; padding-top: 48px; }
-  .hero p { font-size: 20px; line-height: 1.5; color: var(--soft); margin: 22px 0 32px; max-width: 34em; }
-  .hero .phone { max-width: 330px; justify-self: center; margin-bottom: 56px; }
-  .get { display: inline-block; background: var(--ink); color: var(--ground); font-weight: 650; text-decoration: none; padding: 15px 26px; border-radius: 12px; transition: background .2s ease-out; }
+  .first { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 40px; align-items: center; padding-top: 28px; padding-bottom: 64px; }
+  .first .lead { color: var(--soft); margin-top: 22px; }
+  .get { display: inline-flex; align-items: center; gap: 12px; background: var(--ink); color: var(--ground); font-weight: 660; font-size: 17px; line-height: 1.2; text-decoration: none; padding: 17px 26px; border-radius: 14px; white-space: nowrap; transition: background .2s ease-out; }
   .get:hover { background: #fff; }
-  .under { display: block; color: var(--soft); font-size: 15px; margin-top: 14px; }
+  .get svg { width: 18px; height: 20px; flex: none; }
+  .first .get { margin-top: 32px; }
+  .under { color: var(--soft); font-size: 15px; margin-top: 16px; }
 
-  .paper { background: var(--paper); color: var(--line); }
-  .paper p, .paper dd { color: var(--line-soft); }
-  .block { padding-top: 84px; padding-bottom: 84px; }
-  .block > h2 + p { margin-top: 14px; }
-  .plan { margin: 40px 0 0; }
-  .plan img { width: 100%; background: #fff; border: 1px solid var(--paper-rule); border-radius: 6px; }
-  figcaption { font-size: 15px; margin-top: 12px; color: var(--line-soft); }
+  .home { position: relative; }
+  .home img { filter: drop-shadow(0 26px 30px rgba(3, 16, 30, .45)); }
+  .chip { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 7px; background: rgba(14, 46, 75, .94); color: #fff; font-size: 14px; font-weight: 600; line-height: 1; padding: 8px 12px 8px 10px; border-radius: 99px; white-space: nowrap; }
+  .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 
-  .walk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; margin-top: 44px; align-items: start; }
-  .walk ol { list-style: none; margin: 0; padding: 0; }
-  .walk li { padding: 24px 0; border-top: 1px solid var(--rule); }
-  .walk li:last-child { border-bottom: 1px solid var(--rule); }
-  .walk li p { color: var(--soft); margin-top: 8px; }
-  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
-  .pair img + img { margin-top: 44px; }
+  section { padding-top: 104px; }
+  main > section:last-of-type { padding-bottom: 112px; }
 
-  dl { margin: 40px 0 0; display: grid; grid-template-columns: minmax(160px, 260px) 1fr; }
-  dt, dd { margin: 0; padding: 18px 0; border-top: 1px solid var(--paper-rule); }
-  dt { font-weight: 650; padding-right: 24px; }
+  .plan { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
+  .files { margin-top: 34px; }
+  .files div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .files div:last-child { border-bottom: 1px solid var(--rule); }
+  .files dt { color: var(--line-soft); }
+  .files dd { font-weight: 620; text-align: right; }
+  .sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 18px; padding: 28px 32px 26px; }
+  .sheet .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; white-space: nowrap; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); }
+  .sheet .top b { font-size: 21px; font-weight: 680; letter-spacing: -.015em; }
+  .sheet .top span { color: var(--line-soft); font-size: 16px; }
+  .sheet .top span b { color: #17609c; }
+  .sheet rect { stroke: #10324f; stroke-width: 4; stroke-linejoin: round; }
+  .sheet text { text-anchor: middle; fill: var(--line); font-family: Inter, "Segoe UI", Roboto, sans-serif; }
+  .n { font-size: 19px; font-weight: 680; }
+  .a { font-size: 18px; font-weight: 500; }
+  .d { font-size: 15px; fill: var(--line-soft) !important; }
+  figcaption { font-size: 15px; color: var(--line-soft); margin-top: 14px; }
 
-  .ask { display: grid; gap: 34px 56px; grid-template-columns: 1fr 1fr; margin-top: 40px; }
-  .ask p { color: var(--soft); margin-top: 8px; }
-  .last { border-top: 1px solid var(--rule); }
-  .last .get { margin-top: 28px; }
-  footer { color: var(--soft); font-size: 15px; padding: 26px 0 44px; border-top: 1px solid var(--rule); }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; margin-top: 52px; }
+  .steps img { aspect-ratio: 560 / 1224; max-width: 268px; margin: 0 0 32px; filter: drop-shadow(0 18px 24px rgba(16, 50, 79, .24)); }
+  .steps h3 { font-size: 22px; }
+  .steps p, .uses dd, .ask p { color: var(--line-soft); margin-top: 8px; }
 
-  @media (max-width: 860px) {
-    .hero, .walk, .ask { grid-template-columns: minmax(0, 1fr); }
-    .hero { padding-top: 28px; gap: 40px; }
-    .hero .phone { max-width: 260px; }
-    .block { padding-top: 60px; padding-bottom: 60px; }
-    dl { grid-template-columns: 1fr; }
-    dt { padding-bottom: 0; }
-    dd { border-top: 0; padding-top: 4px; }
+  .uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; margin-top: 44px; }
+  .uses div { border-top: 2px solid var(--line); padding-top: 18px; }
+  .uses dt { font-size: 19px; font-weight: 660; letter-spacing: -.01em; line-height: 1.3; }
+
+  .ask { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 72px; margin-top: 44px; }
+
+  .last { display: flex; justify-content: space-between; align-items: center; gap: 32px 48px; padding-top: 72px; padding-bottom: 72px; }
+  .last p { color: var(--soft); margin-top: 10px; }
+  footer { color: var(--soft); font-size: 15px; }
+  footer p { border-top: 1px solid #2c5072; padding-top: 24px; padding-bottom: 36px; }
+
+  @media (max-width: 900px) {
+    .first, .plan { grid-template-columns: minmax(0, 1fr); }
+    .first { gap: 36px; padding-bottom: 52px; }
+    .home { max-width: 560px; margin: 0 auto; width: 100%; }
+    .plan { gap: 36px; }
+    .steps { gap: 32px; }
+    .steps img { margin-bottom: 24px; }
+    .uses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    section { padding-top: 76px; }
+    main > section:last-of-type { padding-bottom: 80px; }
+    .last { flex-direction: column; align-items: flex-start; padding-top: 56px; padding-bottom: 56px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .get { transition: none; } }
+  @media (max-width: 600px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .lead { font-size: 18px; }
+    .first .get { display: flex; justify-content: center; }
+    .under { text-align: center; font-size: 14px; }
+    .chip { font-size: 12px; padding: 6px 9px 6px 8px; gap: 5px; }
+    .chip::before { width: 7px; height: 7px; }
+    .sheet { padding: 18px 16px; border-radius: 14px; }
+    .sheet .top { padding-bottom: 14px; margin-bottom: 16px; }
+    .sheet .top b { font-size: 18px; }
+    .n { font-size: 27px; transform: translateY(-7px); } .a { font-size: 25px; transform: translateY(7px); } .d { display: none; }
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 36px; }
+    .steps li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; align-items: center; }
+    .steps img { margin: 0; }
+    .ask, .uses { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  }
+  @media (max-width: 350px) {
+    .by { font-size: 14px; }
+    .sheet .top { gap: 8px; } .sheet .top b { font-size: 16px; } .sheet .top span { font-size: 14px; }
+    .n { font-size: 30px; } .a { font-size: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .get { transition: none; } }
 </style>
 </head>
 <body>
-<div class="open">
-  <header><div class="wrap">
-    <a class="name" href="/roomscan/"><img src="icon.webp" alt="" width="38" height="38">Room Scan</a>
-    <a href="/">By Daanish Mufti</a>
-  </div></header>
-  <div class="wrap hero">
+<div class="night hero">
+  <header class="wrap">
+    <a class="name" href="/roomscan/"><img src="icon.webp" alt="" width="40" height="40">Room Scan</a>
+    <a class="by" href="/">By Daanish Mufti</a>
+  </header>
+  <div class="wrap first">
     <div>
-      <h1>Walk through your home. Get its floor plan and a 3D model.</h1>
-      <p>Room Scan is a free 3D room scanner and floor plan app for Android. One walk with the phone camera covers the whole home, and everything is made on your phone.</p>
-      <a class="get" href="https://play.google.com/store/apps/details?id=com.roomscan.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Droomscan_page">Get Room Scan on Google Play</a>
-      <span class="under">No LiDAR needed, no in-app purchases, no account.</span>
+      <h1>Your whole home as a floor plan and a 3D model</h1>
+      <p class="lead">Room Scan is a free 3D room scanner and floor plan app for Android. Walk through your home once with the phone camera. Your phone makes the rest.</p>
+      <a class="get" href="https://play.google.com/store/apps/details?id=com.roomscan.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Droomscan_page"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1.6 1.2v17.6L16.8 10z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Get it on Google Play</a>
+      <p class="under">No LiDAR, no account, <span style="white-space:nowrap">no in-app purchases.</span></p>
     </div>
-    <img class="phone" src="scan.webp" width="730" height="1596" alt="Room Scan while scanning a living room: the camera view with a small live map of the walk in the corner.">
+    <div class="home">
+      <img src="home.webp" srcset="home_small.webp 760w, home.webp 1400w" sizes="(max-width: 900px) min(560px, 92vw), 590px" width="1400" height="1415" fetchpriority="high" alt="A 3D model of an example home seen from above, with a living room, kitchen, hallway, bedroom and bathroom.">
+      <span class="chip" style="left:35.7%;top:57%;--c:#f2785c">Living room</span>
+      <span class="chip" style="left:71%;top:76%;--c:#9b7be0">Kitchen</span>
+      <span class="chip" style="left:80%;top:59.6%;--c:#e8a93a">Hallway</span>
+      <span class="chip" style="left:49.8%;top:27.7%;--c:#3cb894">Bedroom</span>
+      <span class="chip" style="left:77%;top:41%;--c:#e46c9e">Bathroom</span>
+    </div>
   </div>
 </div>
 
 <main>
-  <div class="paper"><div class="wrap block">
-    <h2>A floor plan you can send to anyone</h2>
-    <p>Every room with its size and area, the total for the whole home and a scale bar. Save it as a PDF or a PNG.</p>
-    <figure class="plan">
-      <picture>
-        <source media="(max-width: 860px)" srcset="plan_small.svg" width="432" height="310">
-        <img src="plan.svg" width="842" height="595" alt="Example floor plan: a hallway with a living room, kitchen, bedroom and bathroom, each with its size and area.">
-      </picture>
-      <figcaption>An example plan. This home is made up.</figcaption>
-    </figure>
-  </div></div>
-
-  <div class="wrap block">
-    <h2>How a scan works</h2>
-    <div class="walk">
-      <ol>
-        <li><h3>Walk</h3><p>Hold the phone up and walk from room to room. A live map shows what you have covered. Name rooms and mark doors as you go.</p></li>
-        <li><h3>Build</h3><p>The phone turns the walk into a 3D model and a floor plan. This takes about 5 to 20 minutes, depending on the size of the home.</p></li>
-        <li><h3>Explore</h3><p>See the home as a dollhouse, as a plan, or as a walk that replays your video in step with the model. Share the plan as PDF or PNG and the model as GLB or OBJ.</p></li>
-      </ol>
-      <div class="pair">
-        <img src="rooms.webp" width="730" height="1596" loading="lazy" alt="Naming the room you are in: living room, kitchen, bedroom, bathroom and more.">
-        <img src="map.webp" width="730" height="1596" loading="lazy" alt="The live map while scanning: the rooms covered so far and the route walked.">
-      </div>
+  <section class="wrap plan">
+    <div>
+      <h2>The same walk gives you the floor plan</h2>
+      <p class="lead">Every room with its size and area, and the total for the whole home. Send it to a builder, a buyer or your family.</p>
+      <dl class="files">
+        <div><dt>Floor plan</dt><dd>PDF or PNG</dd></div>
+        <div><dt>3D model</dt><dd>GLB or OBJ</dd></div>
+        <div><dt>Units</dt><dd>Metric or imperial</dd></div>
+      </dl>
     </div>
-  </div>
+    <figure>
+      <div class="sheet">
+        <div class="top"><b>Example home</b><span><b>63.1 m²</b> in 5 rooms</span></div>
+        <svg viewBox="0 0 573.2 534.8" role="img" aria-label="Example floor plan with a living room, kitchen, hallway, bedroom and bathroom, with the area of each room.">
+        <rect x="7.2" y="250.4" width="341.1" height="277.1" fill="#fcdcd5"/>
+        <text x="177.8" y="377" class="n">Living room</text><text x="177.8" y="402" class="a">23.8 m²</text><text x="177.8" y="425" class="d">5.40 × 4.40 m</text>
+        <rect x="352.8" y="327.2" width="213.1" height="200.3" fill="#e5ddf7"/>
+        <text x="459.4" y="415.4" class="n">Kitchen</text><text x="459.4" y="440.4" class="a">10.9 m²</text><text x="459.4" y="463.4" class="d">3.40 × 3.20 m</text>
+        <rect x="352.8" y="237.6" width="213.1" height="85.1" fill="#fae9cc"/>
+        <text x="459.4" y="276.2" class="n">Hallway</text><text x="459.4" y="300.2" class="a">4.8 m²</text>
+        <rect x="7.2" y="7.2" width="289.9" height="238.7" fill="#cdede4"/>
+        <text x="152.2" y="114.6" class="n">Bedroom</text><text x="152.2" y="139.6" class="a">17.5 m²</text><text x="152.2" y="162.6" class="d">4.60 × 3.80 m</text>
+        <rect x="301.6" y="84" width="161.9" height="149.1" fill="#f8d9e6"/>
+        <text x="382.6" y="146.6" class="n">Bathroom</text><text x="382.6" y="171.6" class="a">6.2 m²</text><text x="382.6" y="194.6" class="d">2.60 × 2.40 m</text>
+        </svg>
+      </div>
+      <figcaption>A made-up home, the same one as in the picture above.</figcaption>
+    </figure>
+  </section>
 
-  <div class="paper"><div class="wrap block">
+  <section class="wrap">
+    <h2>How a scan works</h2>
+    <ol class="steps">
+      <li><img src="step_walk.webp" width="560" height="1224" loading="lazy" alt="Scanning a living room: the camera view with a small live map in the corner."><div><h3>Walk</h3><p>Hold the phone up and go from room to room. A live map shows what you have covered. Name rooms and mark doors as you go.</p></div></li>
+      <li><img src="step_build.webp" width="560" height="1224" loading="lazy" alt="The phone building the 3D home, at 47 percent with about 7 minutes left."><div><h3>Build</h3><p>The phone turns the walk into a 3D model and a floor plan. It takes about 5 to 20 minutes, depending on the size of the home.</p></div></li>
+      <li><img src="step_explore.webp" width="560" height="1224" loading="lazy" alt="Walking through the finished 3D home: the living room, with buttons for Dollhouse, Walk and Plan."><div><h3>Explore</h3><p>See the home as a dollhouse, as a plan, or as a walk that replays your video in step with the model.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap">
     <h2>What people scan a home for</h2>
-    <dl>
-      <dt>Renovating</dt><dd>Start from a plan of the rooms as they are, with sizes and areas to talk through with a builder.</dd>
-      <dt>Moving</dt><dd>See the layout and where furniture could go, without going back to look again.</dd>
-      <dt>Selling or renting out</dt><dd>Show buyers or renters how the rooms connect, on paper and in 3D.</dd>
-      <dt>3D work</dt><dd>Take a photo-textured model of a real room into other software as GLB or OBJ.</dd>
+    <dl class="uses">
+      <div><dt>Renovating</dt><dd>Start from the rooms as they are, with sizes to talk through with a builder.</dd></div>
+      <div><dt>Moving</dt><dd>See where furniture could go, without going back to look again.</dd></div>
+      <div><dt>Selling or renting out</dt><dd>Show how the rooms connect, on paper and in 3D.</dd></div>
+      <div><dt>3D work</dt><dd>Take a photo-textured model of a real room into other software.</dd></div>
     </dl>
-  </div></div>
+  </section>
 
-  <div class="wrap block">
+  <section class="wrap">
     <h2>Questions</h2>
     <div class="ask">
       <div><h3>Do I need LiDAR?</h3><p>No. Room Scan uses the phone's camera and motion tracking.</p></div>
@@ -167,14 +234,15 @@
       <div><h3>Does it work offline?</h3><p>Yes. Scanning and building need no internet.</p></div>
       <div><h3>How exact are the sizes?</h3><p>They are estimates from the camera, good for planning. Check anything you will cut or order with a tape measure.</p></div>
     </div>
-  </div>
-
-  <div class="last"><div class="wrap block">
-    <h2>Scan your first room today</h2>
-    <a class="get" href="https://play.google.com/store/apps/details?id=com.roomscan.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Droomscan_page_end">Get Room Scan on Google Play</a>
-  </div></div>
+  </section>
 </main>
 
-<footer><div class="wrap">Room Scan is made by <a href="/">Daanish Mufti</a>. Google Play is a trademark of Google LLC.</div></footer>
+<div class="night">
+  <div class="wrap last">
+    <div><h2>Scan your first room today</h2><p>Free on Google Play, for Android 10 and newer.</p></div>
+    <a class="get" href="https://play.google.com/store/apps/details?id=com.roomscan.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Droomscan_page_end"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M1.6 1.2v17.6L16.8 10z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Get it on Google Play</a>
+  </div>
+  <footer class="wrap"><p>Room Scan is made by <a href="/">Daanish Mufti</a>. Google Play is a trademark of Google LLC.</p></footer>
+</div>
 </body>
 </html>
