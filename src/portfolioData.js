@@ -137,6 +137,7 @@ export const featuredProjects = [
         href: 'https://play.google.com/store/apps/details?id=com.roomscan.app',
         kind: 'store',
       },
+      { label: 'App website', href: '/roomscan/', kind: 'site' },
     ],
   },
   {

@@ -1,6 +1,16 @@
 # Daanish Mufti
 
-> Personal site of Daanish Mufti, a software engineer. It hosts ARScale, a free Android augmented-reality tape measure, and guides on measuring things with a phone camera.
+> Personal site of Daanish Mufti, a software engineer. It hosts Room Scan, a free Android 3D room scanner and floor plan app, ARScale, a free Android augmented-reality tape measure, and guides on measuring things with a phone camera.
+
+## Room Scan (Android app)
+
+Room Scan is a free 3D room scanner and floor plan app for Android. One walk through a home with the phone camera gives both a floor plan and a 3D model of the whole home, made on the phone. Page: https://www.daanishmufti.site/roomscan/ Google Play: https://play.google.com/store/apps/details?id=com.roomscan.app
+
+- Scans a single room or a whole house, with several floors and the stairs in one scan.
+- No LiDAR needed: it uses the camera and motion tracking. Needs Android 10 or newer and a phone that supports Google Play Services for AR (ARCore).
+- Shows every room with its size and area. Shares the floor plan as PDF or PNG and the 3D model as GLB or OBJ.
+- Works offline, needs no account and has no in-app purchases; scans are not uploaded.
+- Building a scan takes about 5 to 20 minutes on the phone. Sizes are estimates, good for planning; recheck exact cuts with a tape.
 
 ## ARScale (Android app)
 
