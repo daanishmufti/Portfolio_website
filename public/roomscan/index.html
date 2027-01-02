@@ -77,6 +77,16 @@
   .chip { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 7px; background: rgba(14, 46, 75, .94); color: #fff; font-size: 14px; font-weight: 600; line-height: 1; padding: 8px 12px 8px 10px; border-radius: 99px; white-space: nowrap; }
   .chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 
+  .home .textured { position: absolute; inset: 0; opacity: 0; filter: none; transition: opacity .35s ease-out; }
+  #textures { position: absolute; left: 12px; bottom: 12px; width: 44px; height: 26px; margin: 0; opacity: 0; }
+  #textures:checked ~ .textured { opacity: 1; }
+  .switch { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px 0 12px; border-radius: 99px; background: var(--chip); color: #fff; font-size: 16px; font-weight: 620; line-height: 1; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .track { width: 44px; height: 26px; flex: none; border-radius: 99px; background: #4d6f8c; position: relative; transition: background .2s ease-out; }
+  .track::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s ease-out; }
+  #textures:checked ~ .switch .track { background: #f2785c; }
+  #textures:checked ~ .switch .track::after { transform: translateX(18px); }
+  #textures:focus-visible ~ .switch { outline: 3px solid var(--accent); outline-offset: 3px; }
+
   section { padding-top: 104px; }
   main > section:last-of-type { padding-bottom: 112px; }
 
@@ -133,6 +143,9 @@
     .under { text-align: center; font-size: 14px; }
     .chip { font-size: 12px; padding: 6px 9px 6px 8px; gap: 5px; }
     .chip::before { width: 7px; height: 7px; }
+    .switch { min-height: 44px; gap: 8px; padding: 0 14px 0 8px; font-size: 14px; }
+    .track { width: 36px; height: 22px; } .track::after { width: 16px; height: 16px; }
+    #textures:checked ~ .switch .track::after { transform: translateX(14px); }
     .sheet { padding: 18px 16px; border-radius: 14px; }
     .sheet .top { padding-bottom: 14px; margin-bottom: 16px; }
     .sheet .top b { font-size: 18px; }
@@ -147,7 +160,7 @@
     .sheet .top { gap: 8px; } .sheet .top b { font-size: 16px; } .sheet .top span { font-size: 14px; }
     .n { font-size: 30px; } .a { font-size: 28px; }
   }
-  @media (prefers-reduced-motion: reduce) { .get { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .get, .home .textured, .track, .track::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -164,12 +177,15 @@
       <p class="under">No LiDAR, no account, <span style="white-space:nowrap">no in-app purchases.</span></p>
     </div>
     <div class="home">
+      <input type="checkbox" role="switch" id="textures">
       <img src="home.webp" srcset="home_small.webp 760w, home.webp 1400w" sizes="(max-width: 900px) min(560px, 92vw), 590px" width="1400" height="1415" fetchpriority="high" alt="A 3D model of an example home seen from above, with a living room, kitchen, hallway, bedroom and bathroom.">
+      <img class="textured" src="home_textures.webp" srcset="home_textures_small.webp 760w, home_textures.webp 1400w" sizes="(max-width: 900px) min(560px, 92vw), 590px" width="1400" height="1415" fetchpriority="low" alt="">
       <span class="chip" style="left:35.7%;top:57%;--c:#f2785c">Living room</span>
       <span class="chip" style="left:71%;top:76%;--c:#9b7be0">Kitchen</span>
       <span class="chip" style="left:80%;top:59.6%;--c:#e8a93a">Hallway</span>
       <span class="chip" style="left:49.8%;top:27.7%;--c:#3cb894">Bedroom</span>
       <span class="chip" style="left:77%;top:41%;--c:#e46c9e">Bathroom</span>
+      <label class="switch" for="textures"><span class="track"></span>Textures</label>
     </div>
   </div>
 </div>
